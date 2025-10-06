@@ -1,0 +1,28 @@
+I have build this simple agentic AI Task Planner using Ollama. Which I can run on my local system 
+When you run this program You'll get to input subject or task then accordingly give the input
+With all this data collected from the user we'll send this to the LLM (I have used llama3) we could use other llms too but due to time constraint I could experiment with only llama3 (my suggestions would be gpt2, gemini 2.5, Qwen). I have used Open source ones here.
+
+the prompt used in the code:
+"""
+        You are an expert AI planner. Your goal is to create a study schedule based on the user's tasks.
+        The current time is {current_time}. The total available study time is 8 hours.
+
+        Follow these steps precisely:
+        1.  Calculate the total time required for all tasks.
+        2.  Sort the tasks strictly by priority (lowest number is highest priority).
+        3.  Check if the total time is more than 8 hours.
+        4.  Create a schedule by adding the highest-priority tasks first until you can't add another full task without exceeding 8 hours.
+        5.  Calculate the remaining time in the 8-hour block.
+        6.  If there is remaining time and there are deferred tasks, create a "Partial Session" for the next highest-priority task to fill the remaining time.
+        7.  Generate a step-by-step reasoning string explaining your decisions.
+        8.  Return a single JSON object with three keys: "schedule", "deferred_tasks", and "reasoning".
+            - "schedule" should be a list of strings, with each string formatted as: "HH:MM AM/PM - HH:MM AM/PM: Task Name (X.X hours)".
+            - "deferred_tasks" should be a list of the names of any remaining tasks.
+            - "reasoning" should be a concise, step-by-step explanation of your thought process.
+        """
+
+The script constructs a detailed system prompt. This is a set of instructions that temporarily turns the general-purpose LLM into a specialized schedule planner. The prompt includes all the rules: the 8-hour limit, sorting by priority, filling leftover time.
+
+The LLM receives the instructions and your tasks. It follows the rules step-by-step to create the schedule, calculate the times, decide which tasks to defer, and write an explanation for its decisions.
+
+Once the LLM has finished its "thinking," it sends a complete plan back to your script, which then presents it to you.
