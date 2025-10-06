@@ -3,9 +3,6 @@ import json
 from datetime import datetime
 
 class LLMPlannerAgent:
-    """
-    An agent that relies entirely on an LLM to generate a study plan.
-    """
     def __init__(self, model="llama3"):
         self.model = model
         print(f"🤖 Hello! I'm an LLM-powered planner agent using '{self.model}'.")
