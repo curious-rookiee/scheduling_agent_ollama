@@ -1,6 +1,3 @@
-Got it 👍 I’ll turn what you shared into a polished **README.md** draft for your GitHub repo.
-Here’s a clean, structured version:
-
 ---
 
 # 🧠 Agentic AI Task Planner
